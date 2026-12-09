@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrideX | Sports Shoes POS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="authPage" class="auth-page">
+  <div class="auth-card">
+    <h1 class="brand">STRIDE<span>X</span></h1>
+    <p>SPORTS SHOES STORE</p>
+
+    <div class="auth-tabs">
+      <button id="loginTab" class="active" onclick="showAuth('login')">เข้าสู่ระบบ</button>
+      <button id="registerTab" onclick="showAuth('register')">สมัครสมาชิก</button>
+    </div>
+
+    <form id="loginForm">
+      <label>ชื่อผู้ใช้</label>
+      <input id="loginUser" required placeholder="Username">
+      <label>รหัสผ่าน</label>
+      <input id="loginPass" type="password" required placeholder="Password">
+      <button class="primary-btn full">เข้าสู่ระบบ</button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label>ชื่อ-นามสกุล</label>
+      <input id="regName" required placeholder="ชื่อของคุณ">
+      <label>ชื่อผู้ใช้</label>
+      <input id="regUser" required placeholder="Username">
+      <label>รหัสผ่าน</label>
+      <input id="regPass" type="password" minlength="4" required placeholder="Password">
+      <button class="primary-btn full">สมัครสมาชิก</button>
+    </form>
+    <p class="auth-note">StrideX – Run Your Own Way.</p>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="appPage" class="hidden">
+
+  <header class="topbar">
+    <div class="logo">STRIDE<span>X</span></div>
+    <div class="top-right">
+      <span id="userDisplay">ผู้ใช้งาน</span>
+      <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <p class="side-label">MAIN MENU</p>
+      <button class="nav-btn active" onclick="navigate('dashboard',this)">▦ Dashboard</button>
+      <button class="nav-btn" onclick="navigate('shop',this)">◈ หน้าร้านค้า</button>
+      <button class="nav-btn" onclick="navigate('pos',this)">🛒 ระบบ POS</button>
+      <button class="nav-btn" onclick="navigate('stock',this)">▤ จัดการสต๊อก</button>
+      <button class="nav-btn" onclick="navigate('history',this)">◷ ประวัติการขาย</button>
+
+      <p class="side-label">INFORMATION</p>
+      <button class="nav-btn" onclick="navigate('services',this)">✦ บริการของเรา</button>
+      <button class="nav-btn" onclick="navigate('about',this)">ⓘ เกี่ยวกับเรา</button>
+      <button class="nav-btn" onclick="navigate('contact',this)">✉ ติดต่อเรา</button>
+
+      <div class="sidebar-bottom">
+        <div class="store-status">● SYSTEM ONLINE</div>
+        <small>StrideX POS v1.0</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section id="dashboard" class="page">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p>ภาพรวมการดำเนินงานของร้าน StrideX</p>
+          </div>
+          <div id="currentDate" class="date-display"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card orange">
+            <p>ยอดขายทั้งหมด</p>
+            <h2 id="totalSales">฿0</h2>
+            <small>ยอดขายที่บันทึกไว้</small>
+          </div>
+          <div class="stat-card">
+            <p>คำสั่งซื้อทั้งหมด</p>
+            <h2 id="totalOrders">0</h2>
+            <small>รายการขายสำเร็จ</small>
+          </div>
+          <div class="stat-card">
+            <p>สินค้าคงเหลือ</p>
+            <h2 id="totalStock">0</h2>
+            <small>จำนวนรองเท้าทั้งหมด</small>
+          </div>
+          <div class="stat-card">
+            <p>สินค้าใกล้หมด</p>
+            <h2 id="lowStock">0</h2>
+            <small>สินค้าที่เหลือน้อยกว่า 5 ชิ้น</small>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>ยอดขายรายวัน</h3>
+              <p>สรุปยอดขาย 7 วันล่าสุด</p>
+            </div>
+            <span class="live-badge">● LIVE DATA</span>
+          </div>
+          <div id="salesChart" class="chart"></div>
+        </div>
+
+        <div class="panel">
+          <h3>รายการขายล่าสุด</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เลขที่คำสั่งซื้อ</th>
+                  <th>วันที่</th>
+                  <th>วิธีชำระเงิน</th>
+                  <th>ยอดรวม</th>
+                </tr>
+              </thead>
+              <tbody id="recentSales"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h1>รองเท้ากีฬาของเรา</h1>
+            <p>ค้นหารองเท้าที่เหมาะกับทุกการเคลื่อนไหว</p>
+          </div>
+        </div>
+        <input id="shopSearch" class="search-box" placeholder="ค้นหาชื่อรองเท้า..." oninput="renderShop()">
+        <div id="shopProducts" class="product-grid"></div>
+      </section>
+
+      <section id="pos" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">POINT OF SALE</p>
+            <h1>ระบบขายสินค้า POS</h1>
+            <p>เลือกสินค้าและดำเนินการชำระเงิน</p>
+          </div>
+        </div>
+
+        <div class="pos-layout">
+          <div>
+            <input id="posSearch" class="search-box" placeholder="ค้นหาสินค้า..." oninput="renderPOS()">
+            <div id="posProducts" class="product-grid pos-products"></div>
+          </div>
+
+          <div class="cart-panel">
+            <h3>🛒 ตะกร้าสินค้า</h3>
+            <div id="cartItems" class="cart-items">
+              <p class="empty">ยังไม่มีสินค้าในตะกร้า</p>
+            </div>
+
+            <div class="cart-total">
+              <div><span>จำนวนสินค้า</span><b id="cartCount">0 ชิ้น</b></div>
+              <div><span>ยอดรวม</span><h2 id="cartTotal">฿0</h2></div>
+            </div>
+
+            <button class="primary-btn full" onclick="openPayment()">ชำระเงิน →</button>
+            <button class="clear-btn full" onclick="clearCart()">ล้างตะกร้า</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stock" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">INVENTORY</p>
+            <h1>จัดการคลังสินค้า</h1>
+            <p>ตรวจสอบราคาและจำนวนสินค้าคงเหลือ</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>เพิ่มสินค้าใหม่</h3>
+          <form id="addProductForm" class="stock-form">
+            <input id="newName" required placeholder="ชื่อสินค้า">
+            <input id="newCategory" required placeholder="ประเภท">
+            <input id="newPrice" type="number" min="1" required placeholder="ราคา">
+            <input id="newStock" type="number" min="0" required placeholder="จำนวน">
+            <input id="newImage" placeholder="URL รูปภาพ (ไม่บังคับ)">
+            <button class="primary-btn">+ เพิ่มสินค้า</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>รายการสินค้าทั้งหมด</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>สินค้า</th>
+                  <th>ประเภท</th>
+                  <th>ราคา</th>
+                  <th>คงเหลือ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="stockTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TRANSACTIONS</p>
+            <h1>ประวัติการขาย</h1>
+            <p>ตรวจสอบรายการธุรกรรมทั้งหมด</p>
+          </div>
+        </div>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รหัสออเดอร์</th>
+                <th>วันที่</th>
+                <th>สินค้า</th>
+                <th>การชำระเงิน</th>
+                <th>ยอดรวม</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="services" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">OUR SERVICES</p>
+            <h1>บริการของเรา</h1>
+            <p>ประสบการณ์การเลือกซื้อรองเท้าที่ดีที่สุด</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><span>👟</span><h3>เลือกซื้อรองเท้า</h3><p>รองเท้ากีฬาหลากหลายรูปแบบสำหรับทุกกิจกรรม</p></div>
+          <div class="info-card"><span>📏</span><h3>แนะนำไซซ์รองเท้า</h3><p>ให้คำแนะนำการเลือกไซซ์เพื่อความพอดีและสบาย</p></div>
+          <div class="info-card"><span>🚚</span><h3>บริการจัดส่ง</h3><p>รองรับการจัดส่งสินค้าให้ถึงมือลูกค้า</p></div>
+          <div class="info-card"><span>💬</span><h3>บริการหลังการขาย</h3><p>พร้อมให้คำปรึกษาเกี่ยวกับการใช้งานสินค้า</p></div>
+        </div>
+      </section>
+
+      <section id="about" class="page hidden">
+        <div class="about-hero">
+          <p class="eyebrow">ABOUT STRIDEX</p>
+          <h1>RUN YOUR<br><span>OWN WAY.</span></h1>
+          <p>StrideX คือร้านรองเท้ากีฬาที่มุ่งมั่นนำเสนอรองเท้าคุณภาพ เพื่อสนับสนุนทุกก้าวของคุณ ไม่ว่าจะเป็นการวิ่ง ออกกำลังกาย หรือใช้ชีวิตประจำวัน</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><span>🎯</span><h3>วิสัยทัศน์</h3><p>เป็นร้านรองเท้ากีฬาที่ตอบโจทย์ทุกไลฟ์สไตล์</p></div>
+          <div class="info-card"><span>⭐</span><h3>คุณภาพ</h3><p>ให้ความสำคัญกับคุณภาพและความคุ้มค่าของสินค้า</p></div>
+          <div class="info-card"><span>❤️</span><h3>ความใส่ใจ</h3><p>ดูแลลูกค้าด้วยความจริงใจในทุกการบริการ</p></div>
+        </div>
+      </section>
+
+      <section id="contact" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">CONTACT US</p>
+            <h1>ติดต่อเรา</h1>
+            <p>เราพร้อมให้คำแนะนำและตอบทุกข้อสงสัย</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h2>STRIDE<span>X</span></h2>
+          <p>📍 ที่อยู่: StrideX Sports Shoes Store</p>
+          <p>📞 โทรศัพท์: 02-000-0000</p>
+          <p>✉ อีเมล: contact@stridex.com</p>
+          <p>🕘 เวลาทำการ: 09:00 - 20:00 น.</p>
+          <form id="contactForm">
+            <input id="contactName" required placeholder="ชื่อของคุณ">
+            <input id="contactEmail" type="email" required placeholder="อีเมล">
+            <textarea id="contactMessage" required placeholder="ข้อความที่ต้องการติดต่อ"></textarea>
+            <button class="primary-btn">ส่งข้อความ</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closePayment()">✕</button>
+    <h2>ชำระเงิน</h2>
+    <p>ตรวจสอบยอดก่อนยืนยันคำสั่งซื้อ</p>
+    <h1 id="paymentTotal">฿0</h1>
+
+    <label>เลือกวิธีชำระเงิน</label>
+    <select id="paymentMethod" onchange="updatePaymentFields()">
+      <option value="เงินสด">เงินสด</option>
+      <option value="โอนเงิน">โอนเงิน</option>
+      <option value="บัตรเครดิต/เดบิต">บัตรเครดิต/เดบิต</option>
+    </select>
+
+    <div id="cashField">
+      <label>จำนวนเงินที่รับมา</label>
+      <input id="cashReceived" type="number" min="0" placeholder="กรอกจำนวนเงิน">
+    </div>
+
+    <div id="transferField" class="hidden">
+      <div class="transfer-info">
+        <h3>ข้อมูลการโอนเงิน (ตัวอย่าง)</h3>
+        <p>ธนาคาร StrideX</p>
+        <p>เลขบัญชี: 000-0-00000-0</p>
+        <p>ชื่อบัญชี: StrideX Store</p>
+        <p>โปรดตรวจสอบการโอนเงินจริงก่อนยืนยัน</p>
+      </div>
+    </div>
+
+    <div id="cardField" class="hidden">
+      <p class="notice">โหมดสาธิต: ระบบจำลองการชำระเงินด้วยบัตร ไม่ได้ตัดเงินจริง</p>
+    </div>
+
+    <button class="primary-btn full" onclick="confirmPayment()">ยืนยันการชำระเงิน</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>© 2026 STRIDEX SPORTS SHOES. ALL RIGHTS RESERVED.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
